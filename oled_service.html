@@ -502,8 +502,9 @@
 
   /* ============ COLOR THEMES ============ */
   body.light{--sb:linear-gradient(170deg,#3b5bff 0%,#6a3dff 55%,#a23dff 100%);--login-bg:linear-gradient(135deg,#3b5bff 0%,#6a3dff 50%,#b03dff 100%);}
-  body[data-color="violet"],body.light[data-color="violet"]{--accent:#4f6bff;--accent-2:#9b4dff;--accent-soft:#4f6bff1c;}
-  body.light[data-color="violet"]{--sb:linear-gradient(170deg,#3b5bff 0%,#6a3dff 55%,#a23dff 100%);--login-bg:linear-gradient(135deg,#3b5bff 0%,#6a3dff 50%,#b03dff 100%);}
+  body[data-color="violet"]{--accent:#5b8cff;--accent-2:#8b6cff;--accent-soft:#5b8cff1f;}
+  body.light[data-color="violet"]{--accent:#2563eb;--accent-2:#7c3aed;--accent-soft:#2563eb17;}
+  body.light[data-color="violet"]{--sb:linear-gradient(180deg,#2563eb 0%,#7c3aed 100%);--login-bg:linear-gradient(135deg,#2563eb 0%,#5b45ec 50%,#7c3aed 100%);}
   body[data-color="emerald"],body.light[data-color="emerald"]{--accent:#059669;--accent-2:#0d9488;--accent-soft:#0596691c;}
   body.light[data-color="emerald"]{--sb:linear-gradient(170deg,#047857 0%,#059669 50%,#0d9488 100%);--login-bg:linear-gradient(135deg,#065f46 0%,#059669 50%,#14b8a6 100%);}
   body[data-color="ocean"],body.light[data-color="ocean"]{--accent:#0284c7;--accent-2:#2563eb;--accent-soft:#0284c71c;}
@@ -1057,27 +1058,117 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
 .pr-row .down{color:#16a36a;font-weight:700;}
 </style>
 <style>
-/* ============ ПРАЙС-ЛИСТ ============ */
-.pl-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
-.pl-head h2.page-title{margin:0;}
-.pl-date{padding:10px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;font-size:13px;}
-.pl-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line-2);margin-bottom:20px;}
-.pl-tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:12px 18px;font:600 14px var(--font);color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
-.pl-tabs button svg{width:16px;height:16px;}
-.pl-tabs button:hover{color:var(--text);}
-.pl-tabs button.active{color:var(--accent);border-bottom-color:var(--accent);}
+/* ============ ШАПКА ============ */
+body.light header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent;}
+body.light header input[type=text]{background:var(--surface);}
+.head-title{display:none;}
+h2.page-title.head-title{margin:0;font-size:27px;}
+body[data-page="sale"] .head-title{display:block;}
+body[data-page="sale"] header .search-wrap,body[data-page="sale"] header .clock{display:none;}
+/* ============ СКЛАД ============ */
+.st-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:46px;margin-bottom:10px;}
+.st-head h2.page-title{margin:0;font-size:28px;}
+.st-flat,.st-head .btn:not(.secondary){background:var(--accent);}
+.st-head .btn{padding:13px 22px;font-size:14.5px;}
+.btn:disabled{background:var(--surface-3) !important;color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none;filter:none;}
+body.light .btn:disabled{background:#e2e8f0 !important;color:#56617a;}
+.st-date{padding:12px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;font-size:13.5px;}
+.st-tabs{display:flex;gap:6px;border-bottom:2px solid var(--line-2);margin-bottom:18px;overflow-x:auto;overflow-y:hidden;}
+.st-tabs button{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:14px 20px;font:600 15px var(--font);color:var(--text-2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+.st-tabs button svg{width:18px;height:18px;flex-shrink:0;}
+.st-tabs button:hover{color:var(--text);}
+.st-tabs button.active{color:var(--accent);border-bottom-color:var(--accent);}
+.st-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-bottom:16px;}
+.st-kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;min-width:0;}
+.st-kpi span{display:block;font-size:13px;color:var(--text-2);}
+.st-kpi b{display:block;margin-top:4px;font:700 24px var(--font-display);letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.st-kpi .y{color:#c2610c;} .st-kpi .r{color:#dc2626;} .st-kpi .a{color:var(--accent);} .st-kpi .g{color:#15803d;}
+body:not(.light) .st-kpi .y{color:var(--yellow);} body:not(.light) .st-kpi .r{color:var(--red);} body:not(.light) .st-kpi .g{color:var(--green);}
+.st-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.st-chips{display:contents;}
+.st-search{width:300px;max-width:100%;background:var(--surface);border:1px solid var(--line-2);color:var(--text);padding:12px 16px;border-radius:12px;font:14px var(--font);}
+.st-search::placeholder{color:var(--muted);}
+.st-search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
+.st-chip{padding:10px 17px;border-radius:22px;border:1px solid var(--line-2);background:var(--surface);font:600 13px var(--font);color:var(--text);cursor:pointer;white-space:nowrap;}
+.st-chip:hover{border-color:var(--accent);}
+.st-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.st-tag{display:inline-flex;padding:8px 15px;border-radius:20px;font:600 13px var(--font);background:var(--surface);border:1px solid var(--line-2);}
+.st-tag.r,.st-st.out{background:#fee2e2;color:#b91c1c;border-color:#fee2e2;}
+.st-tag.g,.st-st.ok{background:#dcfce7;color:#166534;border-color:#dcfce7;}
+.st-st.low{background:#ffedd5;color:#9a3412;}
+body:not(.light) .st-tag.r,body:not(.light) .st-st.out{background:var(--red-soft);color:var(--red);border-color:transparent;}
+body:not(.light) .st-tag.g,body:not(.light) .st-st.ok{background:var(--green-soft);color:var(--green);border-color:transparent;}
+body:not(.light) .st-st.low{background:var(--yellow-soft);color:var(--yellow);}
+.st-st{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;}
+.st-panel{padding:8px 18px;border-radius:18px;}
+.st-panel table{font-size:13.5px;}
+body.light .st-panel th{background:none;}
+.st-panel th{background:none;color:var(--text-2);padding:13px 8px;border-bottom:1px solid var(--line-2);border-radius:0;font-size:11px;}
+.st-panel td{padding:11px 8px;}
+.st-panel th:first-child,.st-panel td:first-child{padding-left:0;} .st-panel th:last-child,.st-panel td:last-child{padding-right:0;}
+.st-panel td.nm{font-weight:600;min-width:130px;}
+.st-panel td.nm small{display:block;color:var(--muted);font-size:11.5px;font-weight:400;margin-top:2px;}
+.st-panel td.sec{color:var(--text-2);} .st-panel td.b{font-weight:700;white-space:nowrap;} .st-panel td.nw{white-space:nowrap;}
+.st-panel .pos{color:#15803d;font-weight:600;} .st-panel .neg{color:#dc2626;font-weight:700;}
+body:not(.light) .st-panel .pos{color:var(--green);} body:not(.light) .st-panel .neg{color:var(--red);}
+.st-act{display:flex;gap:7px;justify-content:flex-end;}
+.st-act button{padding:8px 12px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--accent);font:600 12.5px var(--font);cursor:pointer;white-space:nowrap;}
+.st-act button:hover{background:var(--surface-2);}
+.st-act .ord{border-color:var(--accent);}
+.st-act .del{color:#dc2626;} body:not(.light) .st-act .del{color:var(--red);}
+.st-foot{font-size:13px;color:var(--text-2);}
+.st-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 18px;margin-bottom:14px;font-weight:600;font-size:13.5px;}
+.st-box .st-chip{border-radius:10px;padding:8px 14px;}
+.st-empty{text-align:center;padding:44px 12px 52px !important;color:var(--text-2);font-size:13.5px;}
+.st-empty b{display:block;font-size:16px;color:var(--text);margin-bottom:6px;}
+.inv-date{margin-left:auto;font-size:12.5px;color:var(--text-2);}
+.inv-in{width:96px;background:var(--surface);border:1px solid var(--line-2);color:var(--text);padding:10px 12px;border-radius:10px;font:600 14px var(--font);}
+.inv-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
+.inv-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.inv-foot span{flex:1;min-width:240px;font-size:13px;color:var(--text-2);}
+.inv-foot .btn{padding:13px 22px;font-size:14px;}
+.inv-foot .btn:not(.secondary){background:var(--accent);}
+@media(max-width:1280px){ #stGoods th:nth-child(2),#stGoods td:nth-child(2):not([colspan]){display:none;} .st-act{flex-wrap:wrap;} .st-act button{padding:7px 9px;} .st-kpi{padding:12px 14px;} .st-kpi b{font-size:21px;} }
+/* прайс-лист */
 .pl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;}
-.pl-grid .panel{margin:0;}
-.pl-side h3{margin:0 0 16px;}
-.pl-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:16px 0 10px;}
-.pl-side .po-switch-row{margin-top:10px;}
-.pl-big{width:100%;justify-content:center;padding:13px;margin-top:10px;font-size:14px;}
-.pl-wa{background:transparent !important;border:1.5px solid #16a36a;color:#16a36a;box-shadow:none;}
-.pl-wa:hover{background:var(--green-soft) !important;}
-.pl-hint{font-size:11.5px;color:var(--muted);line-height:1.55;margin:14px 0 0;}
-.pl-foot{font-size:12px;color:var(--muted);margin-top:12px;}
-#plBody td.b{font-weight:700;}
+.pl-grid .panel{margin:0;border-radius:18px;}
+.pl-grid .panel h3{font-size:18px;font-weight:700;}
+.pl-side h3{margin:0 0 14px;}
+.pl-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-2);margin:14px 0 9px;}
+.pl-chips{display:flex;gap:7px;flex-wrap:wrap;}
+.pl-side .po-switch-row{margin-top:14px;}
+.pl-big{width:100%;justify-content:center;padding:14px;margin-top:14px;font-size:15px;}
+.pl-dl{background:#0f766e;box-shadow:none;}
+.pl-wa{background:#25d366;color:#06351b;box-shadow:none;}
+.pl-hint{font-size:12.5px;color:var(--text-2);line-height:1.5;margin:14px 0 0;}
+.pl-foot{font-size:12.5px;color:var(--text-2);margin:10px 0;}
+.pl-main{padding:18px 20px 12px;} .pl-main .panel-head{margin-bottom:4px;}
 @media (max-width:1100px){.pl-grid{grid-template-columns:1fr;}}
+/* ============ ПРОДАЖА ============ */
+#page-sale .sale-grid{grid-template-columns:minmax(300px,.86fr) minmax(0,1fr);}
+#page-sale .sale-grid .panel{border-radius:18px;}
+#page-sale .sale-grid h3{font-size:17px;font-weight:700;}
+#page-sale .field label{color:var(--text-2);}
+#page-sale .field input,#page-sale .field select{background:var(--surface);}
+#page-sale .po-search input{font-size:15px;padding:13px 14px 13px 42px;border:2px solid var(--accent);}
+#page-sale .po-search svg{color:var(--accent);}
+#page-sale .po-res button:disabled{opacity:.5;cursor:not-allowed;}
+#page-sale .po-res button span b{font-weight:600;}
+.sale-stock-hint{color:var(--text-2);font-size:13px;}
+.sale-big{width:100%;padding:14px;font-size:15.5px;}
+#page-sale .sale-big{background:var(--accent);}
+.cart-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font:700 12px var(--font);}
+#page-sale .cart-table th{background:none;border-bottom:1px solid var(--line-2);border-radius:0;color:var(--text-2);}
+#page-sale .pay-seg{background:none;padding:0;gap:8px;}
+#page-sale .pay-seg button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);padding:13px 6px;border-radius:11px;font-size:13.5px;}
+#page-sale .pay-seg button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+#page-sale .sale-total{background:none;border-top:1px solid var(--line);border-radius:0;padding:10px 0 0;margin:12px 0 14px;}
+#page-sale .sale-total>div{align-items:center;}
+#page-sale .sale-total .big{border-top:0;margin-top:4px;}
+#page-sale .sale-total .big b{font-size:29px;letter-spacing:-.5px;}
+.eye{border:0;background:none;color:var(--text-2);cursor:pointer;padding:2px 4px;margin-left:4px;vertical-align:middle;line-height:0;border-radius:6px;}
+.eye svg{width:18px;height:18px;} .eye.on .slash{display:none;}
+@media(max-width:1000px){ #page-sale .sale-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body class="light" data-color="violet">
@@ -1121,6 +1212,7 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
 
 <div id="main">
   <header>
+    <h2 class="page-title head-title">Продажа товара</h2>
     <div class="search-wrap">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <input type="text" placeholder="Поиск товара, модели..." id="globalSearch"><kbd>Ctrl K</kbd>
@@ -1202,51 +1294,6 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
           <thead><tr><th>Время</th><th>Тип</th><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr></thead>
           <tbody id="recentOpsBody"><tr><td colspan="5" class="empty-row">Операций пока нет</td></tr></tbody>
         </table>
-      </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="page" id="page-products">
-      <div class="pl-head"><h2 class="page-title">Товары</h2><div class="pl-date" id="plDatePill" style="display:none"></div></div>
-      <div class="pl-tabs">
-        <button id="prodTabBtnAll" class="active" onclick="prodSetTab('all')"><svg viewBox="0 0 24 24" fill="none"><path d="M21 8 12 3 3 8l9 5 9-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8v8l9 5 9-5V8M12 13v8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Все товары</button>
-        <button id="prodTabBtnPrice" onclick="prodSetTab('price')"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg> Прайс-лист</button>
-      </div>
-      <div id="prodTabAll">
-      <div class="toolbar">
-        <input type="text" id="prodSearch" placeholder="Поиск по названию..." oninput="renderProducts()">
-        <button class="btn" onclick="openProductModal()">+ Добавить товар</button>
-      </div>
-      <div class="panel">
-        <table>
-          <thead><tr><th>Название</th><th>Категория</th><th>Бренд</th><th>Модель</th><th>Остаток</th><th>Закуп.</th><th>Продажа</th><th></th></tr></thead>
-          <tbody id="productsBody"></tbody>
-        </table>
-      </div>
-      </div>
-      <div id="prodTabPrice" style="display:none">
-        <div class="pl-grid">
-          <div class="panel">
-            <div class="panel-head"><h3>Предпросмотр</h3><span class="panel-note" id="plNote"></span></div>
-            <table>
-              <thead><tr><th>Название</th><th>Бренд</th><th id="plQtyHead">Кол-во</th><th>Цена</th></tr></thead>
-              <tbody id="plBody"></tbody>
-            </table>
-            <div class="pl-foot" id="plFoot"></div>
-          </div>
-          <div class="panel pl-side">
-            <h3>Что включить в прайс</h3>
-            <div class="pl-label">Бренд</div>
-            <div class="ao-chips" id="plBrands"></div>
-            <label class="po-switch-row"><div><b>Скрыть товары с нулевым остатком</b></div><span class="sw"><input type="checkbox" id="plHideZero" checked onchange="plSet('hideZero',this.checked)"><i></i></span></label>
-            <label class="po-switch-row"><div><b>Показывать количество</b></div><span class="sw"><input type="checkbox" id="plShowQty" checked onchange="plSet('showQty',this.checked)"><i></i></span></label>
-            <div class="pl-label">Формат</div>
-            <div class="ao-chips" id="plFormats"></div>
-            <button class="btn green pl-big" onclick="plDownload()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> <span id="plDownloadTxt">Скачать прайс</span></button>
-            <button class="btn pl-big pl-wa" onclick="plWhatsApp()"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.2L4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.6 4.2 4.6 4.6l1.2-1.1 1.7.8c-.2 1.2-1.1 1.8-2.2 1.7-3-.3-6.1-3.4-6.4-6.4-.1-1.1.5-2 1.7-2.2l.8 1.7L9 9.5Z" fill="currentColor"/></svg> Отправить в WhatsApp</button>
-            <p class="pl-hint">В прайс попадают название, бренд, цена продажи и, если включено, количество. Закупочные цены клиентам не показываются.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1389,34 +1436,39 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
 
     <!-- SALE (ПРОДАЖА) -->
     <section class="page" id="page-sale">
-      <h2 class="page-title">Продажа товара</h2>
       <div class="sale-grid">
         <div class="panel">
           <h3>Добавить товар</h3>
-          <div class="field"><label>Товар</label><select id="saleProduct" onchange="onSaleProductChange()"></select></div>
+          <div class="field" style="margin-bottom:4px"><label for="saleSearch">Товар — начните вводить название</label></div>
+          <div class="po-search" id="saleSearchBox">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="text" id="saleSearch" placeholder="например: a10, redmi, iphone..." autocomplete="off" oninput="saleSearchInput()" onclick="saleSearchRender()" onkeydown="saleSearchKey(event)">
+            <div class="po-res" id="saleRes"></div>
+          </div>
+          <input type="hidden" id="saleProduct">
           <div class="form-grid">
-            <div class="field"><label>Количество</label><input type="number" id="saleQty" min="1" value="1" onkeydown="if(event.key==='Enter')addToCart()"></div>
-            <div class="field"><label>Цена за 1 шт.</label><input type="number" id="salePrice" min="0" value="0" onkeydown="if(event.key==='Enter')addToCart()"></div>
+            <div class="field"><label for="saleQty">Количество</label><input type="number" id="saleQty" min="1" value="1" onkeydown="if(event.key==='Enter')addToCart()"></div>
+            <div class="field"><label for="salePrice">Цена за 1 шт.</label><input type="number" id="salePrice" min="0" onkeydown="if(event.key==='Enter')addToCart()"></div>
           </div>
           <div class="sale-stock-hint" id="saleStockHint"></div>
-          <button class="btn secondary" style="width:100%" onclick="addToCart()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Добавить в корзину</button>
+          <button class="btn sale-big" id="saleAdd" onclick="addToCart()" disabled>+ Добавить в корзину</button>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Корзина</h3><button class="btn small secondary" onclick="clearCart()">Очистить</button></div>
+          <div class="panel-head"><h3>Корзина <span class="cart-n" id="cartCount">0</span></h3><button class="btn small secondary" style="padding:11px 14px" onclick="clearCart()">Очистить</button></div>
           <div class="table-wrap"><table class="cart-table"><thead><tr><th>Товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
           <div class="form-grid" style="margin-top:14px">
-            <div class="field"><label>Клиент</label><select id="saleClient" onchange="updateSalePreview()"><option value="">—</option></select></div>
-            <div class="field"><label>Скидка (сумма)</label><input type="number" id="saleDiscount" min="0" value="0" oninput="updateSalePreview()"></div>
+            <div class="field"><label for="saleClient">Клиент</label><select id="saleClient" onchange="updateSalePreview()"><option value="">— Без клиента —</option></select></div>
+            <div class="field"><label for="saleDiscount">Скидка (сумма)</label><input type="number" id="saleDiscount" min="0" value="0" oninput="updateSalePreview()"></div>
           </div>
           <div class="field"><label>Оплата</label><div class="pay-seg" id="salePaySeg"></div></div>
           <div class="credit-hint" id="saleCreditHint" style="display:none">Сумма запишется клиенту в «Долги», срок оплаты — 7 дней. Выберите клиента.</div>
           <div class="sale-total">
             <div><span>Сумма товаров</span><b id="saleSub">0</b></div>
             <div><span>Скидка</span><b id="saleDisc">0</b></div>
-            <div class="admin-only"><span>Прибыль</span><b id="saleProfit">0</b></div>
+            <div class="admin-only"><span>Прибыль <button type="button" class="eye" id="profitEye" onclick="toggleProfit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m4 4 16 16"/></svg></button></span><b id="saleProfit">•••</b></div>
             <div class="big"><span>К оплате</span><b id="saleTotal">0</b></div>
           </div>
-          <button class="btn" style="width:100%;padding:13px;font-size:14.5px" onclick="doSale()">Оформить продажу</button>
+          <button class="btn sale-big" id="saleGo" onclick="doSale()" disabled>Оформить продажу</button>
         </div>
       </div>
       <div class="panel">
@@ -1425,11 +1477,64 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
       </div>
     </section>
 
-    <!-- STOCK (ОСТАТКИ) -->
+    <!-- СКЛАД -->
     <section class="page" id="page-stock">
-      <h2 class="page-title">Остатки</h2>
-      <div class="panel">
-        <table><thead><tr><th>Товар</th><th>Категория</th><th>Остаток</th><th>Мин. остаток</th><th>Статус</th></tr></thead><tbody id="stockBody"></tbody></table>
+      <div class="st-head"><h2 class="page-title">Склад</h2><div id="stAction"></div></div>
+      <div class="st-tabs admin-only" id="stTabs"></div>
+
+      <div id="stGoods">
+        <div class="st-kpis" id="stKpis"></div>
+        <div class="st-filters"><input type="text" class="st-search" id="prodSearch" placeholder="Поиск по названию..." oninput="stState().q=this.value; renderGoods()"><div class="st-chips" id="stBrands"></div></div>
+        <div class="st-filters" id="stStatuses"></div>
+        <div class="panel st-panel"><div class="table-wrap"><table>
+          <thead><tr><th>Название</th><th>Категория</th><th>Бренд</th><th>Остаток</th><th>Мин.</th><th>Статус</th><th class="admin-only">Закуп.</th><th>Продажа</th><th class="admin-only">Маржа</th><th class="admin-only" style="text-align:right">Действия</th></tr></thead>
+          <tbody id="goodsBody"></tbody></table></div></div>
+        <div class="st-foot" id="goodsFoot"></div>
+      </div>
+
+      <div id="stStale" style="display:none">
+        <div class="st-kpis" id="staleKpis"></div>
+        <div class="st-box"><span>Не продаётся:</span><div class="st-chips" id="staleDays"></div></div>
+        <div class="panel st-panel"><div class="table-wrap"><table>
+          <thead><tr><th>Товар</th><th>Остаток</th><th>Последняя продажа</th><th>Дней без продаж</th><th>Сумма</th><th>Что сделать</th></tr></thead>
+          <tbody id="staleBody"></tbody></table></div></div>
+      </div>
+
+      <div id="stInv" style="display:none">
+        <div class="st-filters"><input type="text" class="st-search" id="invSearch" placeholder="Поиск по названию..." oninput="stState().iq=this.value; renderInventory()"><div class="st-chips" id="invBrands"></div><span class="inv-date" id="invDate"></span></div>
+        <div class="st-filters" id="invTags"></div>
+        <div class="panel st-panel" style="margin-bottom:14px"><div class="table-wrap"><table>
+          <thead><tr><th>Товар</th><th>Бренд</th><th>В программе</th><th>Фактически</th><th>Разница</th></tr></thead>
+          <tbody id="invBody"></tbody></table></div></div>
+        <div class="inv-foot"><span>Остатки в программе изменятся только после нажатия «Применить остатки»</span>
+          <button class="btn secondary" onclick="invCancel()">Отмена</button>
+          <button class="btn" id="invGo" onclick="invApply()">Применить остатки</button></div>
+        <div class="panel st-panel" id="invHist" style="display:none"></div>
+      </div>
+
+      <div id="stPrice" style="display:none">
+        <div class="pl-grid">
+          <div class="panel st-panel pl-main">
+            <div class="panel-head"><h3>Предпросмотр</h3><span class="panel-note" id="plNote" style="color:var(--text-2);font-size:13px"></span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Название</th><th>Бренд</th><th id="plQtyHead">Кол-во</th><th>Цена</th></tr></thead>
+              <tbody id="plBody"></tbody>
+            </table></div>
+            <div class="pl-foot" id="plFoot"></div>
+          </div>
+          <div class="panel pl-side">
+            <h3>Что включить в прайс</h3>
+            <div class="pl-label">Бренд</div>
+            <div class="pl-chips" id="plBrands"></div>
+            <label class="po-switch-row"><div><b>Скрыть товары с нулевым остатком</b></div><span class="sw"><input type="checkbox" id="plHideZero" checked onchange="plSet('hideZero',this.checked)"><i></i></span></label>
+            <label class="po-switch-row"><div><b>Показывать количество</b></div><span class="sw"><input type="checkbox" id="plShowQty" checked onchange="plSet('showQty',this.checked)"><i></i></span></label>
+            <div class="pl-label">Формат</div>
+            <div class="pl-chips" id="plFormats"></div>
+            <button class="btn pl-big pl-dl" onclick="plDownload()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> <span id="plDownloadTxt">Скачать прайс</span></button>
+            <button class="btn pl-big pl-wa" onclick="plWhatsApp()"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.2L4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.6 4.2 4.6 4.6l1.2-1.1 1.7.8c-.2 1.2-1.1 1.8-2.2 1.7-3-.3-6.1-3.4-6.4-6.4-.1-1.1.5-2 1.7-2.2l.8 1.7L9 9.5Z" fill="currentColor"/></svg> Отправить в WhatsApp</button>
+            <p class="pl-hint">В прайс попадают название, бренд, цена продажи и (по желанию) количество. Закупочные цены клиентам не показываются.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1638,7 +1743,7 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
       </div>
       <div class="panel">
         <h3>Доступ и пароли</h3>
-        <p class="backup-text">Администратор видит всё. <b>Продавец</b> видит только продажу, остатки, долги и клиентов — без закупочных цен, прибыли и настроек. Каждая продажа записывается с именем продавца.</p>
+        <p class="backup-text">Администратор видит всё. <b>Продавец</b> видит только продажу, остатки на складе, долги и клиентов — без закупочных цен, прибыли и настроек. Каждая продажа записывается с именем продавца.</p>
         <div class="field"><label>Текущий пароль администратора</label><input type="password" id="pwOld" autocomplete="off"></div>
         <div class="form-grid">
           <div class="field"><label>Новый пароль</label><input type="password" id="pwNew" autocomplete="off"></div>
@@ -1844,6 +1949,21 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
   <div id="prBody"></div>
   <div class="modal-actions"><button class="btn secondary" onclick="closeModal('priceReviewModalBg')">Оставить как есть</button><button class="btn" onclick="savePriceReview()">Сохранить цены</button></div>
 </div></div>
+<!-- СКЛАД: заказать один товар -->
+<div class="modal-bg" id="quickOrderModalBg"><div class="modal">
+  <h3>Заказать у поставщика</h3>
+  <input type="hidden" id="qoId">
+  <div class="field-hint" id="qoInfo" style="margin:0 0 14px"></div>
+  <div class="form-grid">
+    <div class="field"><label>Сколько штук</label><input type="number" id="qoQty" min="1" oninput="qoSum()"></div>
+    <div class="field"><label>Поставщик</label><select id="qoSup"></select></div>
+  </div>
+  <div class="sale-preview"><span>Сумма закупки:</span><b id="qoTotal">0</b></div>
+  <div class="modal-actions">
+    <button class="btn secondary" onclick="closeModal('quickOrderModalBg')">Отмена</button>
+    <button class="btn" onclick="qoSave()">Оформить заказ</button>
+  </div>
+</div></div>
 <div class="toast" id="toast"></div>
 <div class="zoom-hud" id="zoomHud"><span id="zoomHudVal">100%</span><i><b id="zoomHudBar"></b></i></div>
 
@@ -1852,7 +1972,7 @@ td small.more{display:block;color:var(--accent);font-size:11.5px;font-weight:600
 try{ if(localStorage.getItem('oled_theme')==='dark') document.body.classList.remove('light'); }catch(e){}
 try{ const c = localStorage.getItem('oled_color'); if(c) document.body.dataset.color = c; }catch(e){}
 const COLOR_THEMES = [
-  {id:'violet', name:'Фиолет', g:'linear-gradient(135deg,#3b5bff,#a23dff)'},
+  {id:'violet', name:'Фиолет', g:'linear-gradient(135deg,#2563eb,#7c3aed)'},
   {id:'emerald', name:'Изумруд', g:'linear-gradient(135deg,#047857,#14b8a6)'},
   {id:'ocean', name:'Океан', g:'linear-gradient(135deg,#075985,#3b82f6)'},
   {id:'sunset', name:'Закат', g:'linear-gradient(135deg,#e11d48,#f59e0b)'},
@@ -2002,7 +2122,7 @@ function isoToday(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return 
 function isoToRu(s){ const p=String(s||'').split('-'); return p.length===3 ? `${p[2]}.${p[1]}.${p[0]}` : ''; }
 function cartState(){ return window.__cart || (window.__cart = {items:[], pay:'cash'}); }
 function cartQtyOf(pid, skip){ return cartState().items.reduce((a,it,i)=>a+(it.productId===pid && i!==skip ? it.qty : 0),0); }
-function addToCart(silent){
+function addToCart(){
   const pid=document.getElementById('saleProduct').value;
   const qty=parseFloat(document.getElementById('saleQty').value);
   const price=parseFloat(document.getElementById('salePrice').value);
@@ -2015,11 +2135,55 @@ function addToCart(silent){
   const items=cartState().items;
   const same=items.find(it=>it.productId===pid && it.price===price);
   if(same) same.qty+=qty; else items.push({productId:pid, qty, price});
-  document.getElementById('saleQty').value=1;
-  renderCart(); onSaleProductChange();
-  if(!silent) toast('Добавлено в корзину');
+  saleClearPick(); renderCart(); onSaleProductChange(); focusSaleSearch();
   return true;
 }
+/* ----- поиск товара в продаже ----- */
+function focusSaleSearch(){ setTimeout(()=>{ if(document.body.dataset.page==='sale' && !document.querySelector('.modal-bg.show') && document.getElementById('loginScreen').classList.contains('hidden')) document.getElementById('saleSearch').focus(); }, 60); }
+function saleClearPick(){
+  document.getElementById('saleProduct').value=''; document.getElementById('saleSearch').value='';
+  document.getElementById('saleQty').value=1; const pe=document.getElementById('salePrice'); pe.value=''; delete pe.dataset.pid;
+  document.getElementById('saleRes').classList.remove('show');
+}
+function productMatches(q){
+  const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return db.products.filter(p=>{ const t=`${p.name} ${p.code||''} ${p.model?resolveModelName(p.model):''} ${p.brand?brandName(p.brand):''}`.toLowerCase(); return w.every(x=>t.includes(x)); });
+}
+function saleSearchInput(){
+  if(document.getElementById('saleProduct').value){ document.getElementById('saleProduct').value=''; const pe=document.getElementById('salePrice'); pe.value=''; delete pe.dataset.pid; onSaleProductChange(); }
+  saleSearchRender();
+}
+function saleSearchRender(){
+  const q=document.getElementById('saleSearch').value, res=document.getElementById('saleRes');
+  if(!q.trim() || document.getElementById('saleProduct').value){ res.classList.remove('show'); window.__saleRes=[]; return; }
+  const free=p=>p.qty-cartQtyOf(p.id);
+  const list=productMatches(q).sort((a,b)=>(free(b)>0)-(free(a)>0)).slice(0,12); window.__saleRes=list; window.__saleHl=0;
+  res.innerHTML = list.length ? list.map((p,i)=>`<button type="button" class="${i===0?'hl':''}" ${free(p)>0?'':'disabled'} onmousedown="event.preventDefault();salePick('${p.id}')"><span><b>${escapeHtml(p.name)}</b></span><small>${free(p)>0?'есть '+fmt(free(p))+' шт.':'нет в наличии'} · ${money(p.price)}</small></button>`).join('')
+    : '<div class="none">Ничего не найдено</div>';
+  res.scrollTop=0; res.classList.add('show');
+}
+function saleSearchKey(e){
+  const list=window.__saleRes||[], res=document.getElementById('saleRes');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault(); window.__saleHl=Math.max(0,Math.min(list.length-1,(window.__saleHl||0)+(e.key==='ArrowDown'?1:-1)));
+    [...res.querySelectorAll('button')].forEach((b,i)=>{ b.classList.toggle('hl',i===window.__saleHl); if(i===window.__saleHl) b.scrollIntoView({block:'nearest'}); });
+  } else if(e.key==='Enter'){
+    e.preventDefault();
+    if(document.getElementById('saleProduct').value){ addToCart(); return; }
+    const p=list[window.__saleHl||0]; if(p) salePick(p.id);
+  } else if(e.key==='Escape') res.classList.remove('show');
+}
+function salePick(id){
+  const p=db.products.find(x=>x.id===id); if(!p) return;
+  if(p.qty-cartQtyOf(id)<=0){ toast('Этого товара нет в наличии'); return; }
+  document.getElementById('saleProduct').value=id; document.getElementById('saleSearch').value=p.name;
+  document.getElementById('saleRes').classList.remove('show'); window.__saleRes=[];
+  onSaleProductChange();
+  const q=document.getElementById('saleQty'); q.value=1; q.focus(); q.select();
+}
+document.addEventListener('click', e=>{ if(!e.target.closest('#saleSearchBox')){ const r=document.getElementById('saleRes'); if(r) r.classList.remove('show'); } });
+function profitShown(){ try{ return localStorage.getItem('oled_show_profit')==='1'; }catch(e){ return false; } }
+function toggleProfit(){ try{ localStorage.setItem('oled_show_profit', profitShown()?'0':'1'); }catch(e){} updateSalePreview(); }
 function cartSetQty(i, v){
   const it=cartState().items[i]; if(!it) return;
   const p=db.products.find(x=>x.id===it.productId);
@@ -2030,7 +2194,7 @@ function cartSetQty(i, v){
 }
 function cartSetPrice(i, v){ const it=cartState().items[i]; if(!it) return; const pr=parseFloat(v)||0; if(pr>0) it.price=pr; renderCart(); }
 function cartRemove(i){ cartState().items.splice(i,1); renderCart(); onSaleProductChange(); }
-function clearCart(){ cartState().items=[]; document.getElementById('saleDiscount').value=0; renderCart(); onSaleProductChange(); }
+function clearCart(){ cartState().items=[]; document.getElementById('saleDiscount').value=0; renderCart(); onSaleProductChange(); focusSaleSearch(); }
 function setSalePay(k){ cartState().pay=k; renderCart(); }
 function cartTotals(){
   const items=cartState().items;
@@ -2045,7 +2209,9 @@ function renderCart(){
   body.innerHTML = items.length ? items.map((it,i)=>{
     const p=db.products.find(x=>x.id===it.productId);
     return `<tr><td><b style="font-weight:600">${escapeHtml(p?p.name:'?')}</b><small class="cart-sub">на складе: ${p?p.qty:0} шт.</small></td><td><input class="cart-inp" type="number" min="1" value="${it.qty}" onchange="cartSetQty(${i},this.value)"></td><td><input class="cart-inp wide" type="number" min="0" value="${it.price}" onchange="cartSetPrice(${i},this.value)"></td><td><b>${fmt(it.qty*it.price)}</b></td><td><button class="btn small danger" title="Убрать" onclick="cartRemove(${i})">×</button></td></tr>`;
-  }).join('') : '<tr><td colspan="5" class="empty-row">Корзина пуста — выберите товар слева и нажмите «Добавить в корзину»</td></tr>';
+  }).join('') : '<tr><td colspan="5" class="empty-row">Корзина пуста — найдите товар слева и нажмите Enter</td></tr>';
+  document.getElementById('cartCount').textContent=items.length;
+  document.getElementById('saleGo').disabled=!items.length;
   const st=cartState();
   document.getElementById('salePaySeg').innerHTML=Object.entries(PAY_METHODS).map(([k,t])=>`<button type="button" class="${st.pay===k?'active':''}" onclick="setSalePay('${k}')">${t}</button>`).join('');
   updateSalePreview();
@@ -2055,21 +2221,24 @@ function updateSalePreview(){
   const t=cartTotals();
   document.getElementById('saleSub').textContent=fmt(t.sub)+' '+cur();
   document.getElementById('saleDisc').textContent=(t.disc?'−':'')+fmt(t.disc)+' '+cur();
-  const pe=document.getElementById('saleProfit'); pe.textContent=fmt(t.profit)+' '+cur(); pe.style.color = t.profit<0 ? 'var(--red)' : 'var(--green)';
+  const pe=document.getElementById('saleProfit'), show=profitShown();
+  pe.textContent = show ? fmt(t.profit)+' '+cur() : '•••'; pe.style.color = show && t.profit<0 ? 'var(--red)' : 'var(--green)';
+  const eye=document.getElementById('profitEye'); eye.classList.toggle('on',show); eye.title = show ? 'Скрыть прибыль' : 'Показать прибыль'; eye.setAttribute('aria-label',eye.title);
   document.getElementById('saleTotal').textContent=fmt(t.total)+' '+cur();
   document.getElementById('saleCreditHint').style.display = cartState().pay==='credit' ? '' : 'none';
 }
 function onSaleProductChange(){
   const p = db.products.find(x=>x.id===document.getElementById('saleProduct').value);
   const pe=document.getElementById('salePrice');
-  if(p && pe.dataset.pid!==p.id){ pe.value=p.price||0; pe.dataset.pid=p.id; }
-  const h=document.getElementById('saleStockHint');
-  if(h) h.textContent = p ? `Доступно: ${p.qty-cartQtyOf(p.id)} шт. · цена по прайсу ${fmt(p.price)} ${cur()}` : 'Сначала добавьте товары';
+  if(p && pe.dataset.pid!==p.id){ pe.value=p.price||''; pe.dataset.pid=p.id; }
+  document.getElementById('saleAdd').disabled=!p;
+  document.getElementById('saleStockHint').textContent = p ? `Доступно: ${fmt(p.qty-cartQtyOf(p.id))} шт. · цена по прайсу ${money(p.price)}`
+    : db.products.length ? 'Выберите товар из списка — цена подставится сама' : 'Сначала добавьте товары в разделе «Склад»';
   updateSalePreview();
 }
 function doSale(){
   const st=cartState();
-  if(!st.items.length){ if(!addToCart(true)) return; }
+  if(!st.items.length){ toast('Корзина пуста'); return; }
   const cl=db.clients.find(c=>c.id===document.getElementById('saleClient').value);
   if(st.pay==='credit' && !cl){ toast('Для продажи в долг выберите клиента'); return; }
   for(const it of st.items){ const p=db.products.find(x=>x.id===it.productId); if(!p || it.qty>p.qty){ toast('Недостаточно товара: '+(p?p.name:'')); return; } }
@@ -2634,6 +2803,14 @@ function renderDashboardABC(){
 
 /* ===================== ЗАКАЗЫ ПОСТАВЩИКАМ / АВТО-ЗАКАЗ ===================== */
 if(!Array.isArray(db.orders)) db.orders = [];
+if(!Array.isArray(db.inventories)) db.inventories = [];
+const STOCK_LEVELS={ok:'В норме', low:'Заканчивается', out:'Нет в наличии'};
+const ST_TABS=[
+  ['goods','Товары и остатки','<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 9h.01M11 9h6M7.5 12h.01M11 12h6M7.5 15h.01M11 15h6"/>'],
+  ['stale','Залежавшиеся','<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'],
+  ['inv','Инвентаризация','<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3h6v3H9zM9 13.5l2.2 2.2L15 11.5"/>'],
+  ['price','Прайс-лист','<path d="M3.5 4.5v7l9 9 8-8-9-9h-7a1 1 0 0 0-1 1Z"/><path d="M8 8.5h.01"/>']
+];
 function aoCfg(){
   const d={days:14, period:30, urgent:3, soon:6, onlyAB:false, hideNoSales:true, morning:true, morningTime:'07:00',
     navBadge:true, supplierId:'', limit:0, waTemplate:'Здравствуйте! Нужно к заказу:\n{список}\nСпасибо!', lastCalc:0};
@@ -2771,7 +2948,7 @@ function renderAutoOrder(){
   const list=aoRowsFiltered();
   const body=document.getElementById('aoBody');
   if(!list.length){
-    const why = !db.products.length ? 'Сначала добавьте товары в разделе «Товары».'
+    const why = !db.products.length ? 'Сначала добавьте товары в разделе «Склад».'
       : rows.length ? 'В этой группе пусто — выберите «Все».'
       : Object.keys(aoInTransit()).length ? 'Всё нужное уже заказано и едет — смотрите раздел «Приход».'
       : (c.hideNoSales ? 'Всё в наличии на выбранный запас. Если продаж ещё не было, выключите «Скрывать товары без продаж» в настройках.' : 'Всё в наличии на выбранный запас дней.');
@@ -2854,8 +3031,8 @@ function openWhatsApp(phone, text){
   const digits=String(phone||'').replace(/[^\d]/g,'');
   window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank');
 }
-function copyText(text){
-  const done=()=>toast('Текст скопирован');
+function copyText(text, msg, ms){
+  const done=()=>toast(msg||'Текст скопирован', ms);
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fallback()); }
   else fallback();
   function fallback(){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('Не удалось скопировать'); } ta.remove(); }
@@ -2885,12 +3062,12 @@ function downloadOrderPdf(o){
     window.oledNative.savePdf(html, name).then(r=>{ if(r && r.ok) toast('PDF сохранён'); else if(r && r.error) toast('Ошибка PDF: '+r.error); }).catch(()=>printHtml(html));
   } else printHtml(html);
 }
-function printHtml(html){
+function printHtml(html, msg){
   const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(f);
   f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
   setTimeout(()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(()=>f.remove(), 2000); }, 300);
-  toast('Выберите «Сохранить как PDF» в окне печати');
+  toast(msg||'Выберите «Сохранить как PDF» в окне печати');
 }
 function aoDraftOrder(){
   const t=aoTotals(window.__aoRows||aoRows()), sup=aoSupplier();
@@ -3218,30 +3395,28 @@ function renderPurchaseHist(){
 /* ===================== NAV ===================== */
 const ICONS = {
   dashboard:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  products:'<svg viewBox="0 0 24 24" fill="none"><path d="M21 8 12 3 3 8l9 5 9-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8v8l9 5 9-5V8M12 13v8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   purchase:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 4v13m0 0-4.5-4.5M12 17l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   sale:'<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/><path d="M2.5 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  stock:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="11" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>',
+  stock:'<svg viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v3M7 13v3M17 13v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   categories:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>',
   models:'<svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 19h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   brands:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-  suppliers:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 21V8l9-5 9 5v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  suppliers:'<svg viewBox="0 0 24 24" fill="none"><path d="M2.5 6h11v11h-11zM13.5 10h4l4 4v3h-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="var(--nav-ico-bg,none)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="18" r="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   clients:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1-3.6 4-5.5 7-5.5s6 1.9 7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   reports:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M11 19V5M18 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   settings:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V19a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H10a1.7 1.7 0 0 0 1-1.55V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V10a1.7 1.7 0 0 0 1.55 1H20a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z" stroke="currentColor" stroke-width="1.3"/></svg>'
 };
 ICONS.debts = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ICONS.expenses = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
-ICONS.abc = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5" y="4" width="4" height="13" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="9" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="13" width="3.5" height="4" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>';
+ICONS.abc = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3ZM8.7 9h6.6M5.6 14.5h12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ICONS.autoorder = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ADMIN_ONLY = ['autoorder','purchase','products','reports','abc','expenses','categories','models','brands','suppliers','settings'];
+const ADMIN_ONLY = ['autoorder','purchase','reports','abc','expenses','categories','models','brands','suppliers','settings'];
 const NAV = [
   {group:'Основное'},
   {id:'dashboard', label:'Главная'},
   {id:'sale', label:'Продажа'},
   {id:'purchase', label:'Приход'},
-  {id:'products', label:'Товары'},
-  {id:'stock', label:'Остатки'},
+  {id:'stock', label:'Склад'},
   {id:'debts', label:'Долги'},
   {id:'expenses', label:'Расходы'},
   {id:'reports', label:'Отчёты'},
@@ -3266,12 +3441,15 @@ NAV.forEach(n=>{
   navList.appendChild(b);
 });
 function goPage(id){
+  if(id==='products') id='stock';
   if(isSeller() && ADMIN_ONLY.includes(id)) id='dashboard';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   document.getElementById('nav-'+id).classList.add('active');
+  document.body.dataset.page=id;
   renderAll();
+  if(id==='sale') focusSaleSearch();
 }
 goPage('dashboard');
 
@@ -3328,11 +3506,11 @@ function tickClock(){
 tickClock(); setInterval(tickClock,1000*30);
 
 /* ===================== TOAST ===================== */
-function toast(msg){
+function toast(msg, ms){
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display='block';
   clearTimeout(t._h);
-  t._h = setTimeout(()=>t.style.display='none', 2200);
+  t._h = setTimeout(()=>t.style.display='none', ms||2200);
 }
 
 /* ===================== MODAL HELPERS ===================== */
@@ -3604,45 +3782,204 @@ function resolveModelName(val){
   const m = db.models.find(x=>x.id===val);
   return m ? m.name : val;
 }
-function renderProducts(){
-  const body = document.getElementById('productsBody');
-  const q = (document.getElementById('prodSearch').value||'').toLowerCase();
-  let list = db.products.filter(p=>p.name.toLowerCase().includes(q));
-  if(list.length===0){ body.innerHTML='<tr><td colspan="8" class="empty-row">Товаров пока нет</td></tr>'; return; }
-  body.innerHTML = list.map(p=>{
-    const low = p.qty <= p.minQty;
-    return `<tr>
-      <td>${p.name}</td><td>${catName(p.category)}</td><td>${brandName(p.brand)}</td><td>${resolveModelName(p.model)}</td>
-      <td class="${low?'low':''}">${p.qty}${low?' ⚠':''}</td>
-      <td>${fmt(p.cost)} ${cur()}</td><td>${fmt(p.price)} ${cur()}</td>
-      <td class="actions-cell">
-        <button class="btn small secondary" onclick="openProductModal('${p.id}')">Изменить</button>
-        <button class="btn small danger" onclick="deleteProduct('${p.id}')">Удалить</button>
-      </td>
-    </tr>`;
-  }).join('');
+/* ===================== СКЛАД ===================== */
+function stState(){ return window.__st || (window.__st={tab:'goods', q:'', brand:'all', status:'all', days:60, iq:'', ibrand:'all'}); }
+function stSet(k,v){ stState()[k]=v; renderStock(); }
+function stockLevel(p){ return p.qty<=0 ? 'out' : p.qty<=p.minQty ? 'low' : 'ok'; }
+function marginPct(price, cost){ return price>0 ? Math.round((price-cost)/price*100) : null; }
+function renderStock(){
+  const s=stState(); if(isSeller()) s.tab='goods';
+  document.getElementById('stTabs').innerHTML=ST_TABS.map(([k,t,i])=>`<button class="${s.tab===k?'active':''}" onclick="stSet('tab','${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${i}</svg> ${t}</button>`).join('');
+  [['stGoods','goods'],['stStale','stale'],['stInv','inv'],['stPrice','price']].forEach(([id,k])=>document.getElementById(id).style.display = s.tab===k ? '' : 'none');
+  document.getElementById('stAction').innerHTML =
+    s.tab==='price' ? `<div class="st-date">Прайс-лист на ${plDateStr()}</div>`
+    : s.tab==='stale' ? '<button class="btn" id="staleSave" onclick="staleExport()">Скачать список</button>'
+    : '<button class="btn admin-only" onclick="openProductModal()">+ Добавить товар</button>';
+  ({goods:renderGoods, stale:renderStale, inv:renderInventory, price:renderPriceList})[s.tab]();
+}
+/* Кнопки брендов: только те, у которых есть товары */
+function stBrandChips(sel, fn){
+  const n={}; db.products.forEach(p=>{ const k=db.brands.some(b=>b.id===p.brand)?p.brand:''; n[k]=(n[k]||0)+1; });
+  const list=[['all','Все',db.products.length]].concat(db.brands.filter(b=>n[b.id]).map(b=>[b.id,b.name,n[b.id]]));
+  if(n['']) list.push(['none','Без бренда',n['']]);
+  return list.map(([k,t,c])=>`<button class="st-chip ${sel===k?'active':''}" onclick="stSet('${fn}','${k}')">${escapeHtml(t)} · ${c}</button>`).join('');
+}
+function stByBrand(b){ return db.products.filter(p=>b==='all' || (b==='none' ? !db.brands.some(x=>x.id===p.brand) : p.brand===b)); }
+function stFixBrand(k){ const s=stState(); if(s[k]!=='all' && !stByBrand(s[k]).length) s[k]='all'; }
+function stHas(p,q){ return p.name.toLowerCase().includes(q.trim().toLowerCase()) || (p.code||'').toLowerCase().includes(q.trim().toLowerCase()); }
+
+/* ----- Товары и остатки ----- */
+function renderGoods(){
+  stFixBrand('brand');
+  const s=stState(), all=db.products, adm=!isSeller();
+  const value=all.reduce((a,p)=>a+Math.max(0,p.qty)*(p.cost||0),0), retail=all.reduce((a,p)=>a+Math.max(0,p.qty)*(p.price||0),0), mg=marginPct(retail,value);
+  const cnt=k=>all.filter(p=>stockLevel(p)===k).length;
+  document.getElementById('stKpis').innerHTML=`<div class="st-kpi"><span>Всего позиций</span><b>${all.length}</b></div>
+    <div class="st-kpi"><span>Заканчивается</span><b class="y">${cnt('low')}</b></div>
+    <div class="st-kpi"><span>Нет в наличии</span><b class="r">${cnt('out')}</b></div>`
+    +(adm?`<div class="st-kpi"><span>Стоимость склада</span><b class="a">${money(value)}</b></div>
+    <div class="st-kpi" title="Доля прибыли в цене продажи всего товара на складе"><span>Маржинальность</span><b class="${mg<0?'r':'g'}">${mg===null?'—':mg+'%'}</b></div>`:'');
+  document.getElementById('stBrands').innerHTML=stBrandChips(s.brand,'brand');
+  const inBrand=stByBrand(s.brand);
+  document.getElementById('stStatuses').innerHTML=[['all','Все'],['low','Заканчивается'],['out','Нет в наличии']].map(([k,t])=>`<button class="st-chip ${s.status===k?'active':''}" onclick="stSet('status','${k}')">${t} · ${k==='all'?inBrand.length:inBrand.filter(p=>stockLevel(p)===k).length}</button>`).join('');
+  const list=inBrand.filter(p=>(s.status==='all'||stockLevel(p)===s.status) && stHas(p,s.q));
+  document.getElementById('goodsBody').innerHTML = list.length ? list.map(p=>{
+    const l=stockLevel(p), m=marginPct(p.price||0,p.cost||0);
+    return `<tr><td class="nm">${escapeHtml(p.name)}</td><td class="sec">${escapeHtml(catName(p.category))}</td><td class="sec">${escapeHtml(brandName(p.brand))}</td>
+      <td class="b ${l==='out'?'neg':''}">${fmt(p.qty)}</td><td class="sec">${fmt(p.minQty)}</td><td><span class="st-st ${l}">${STOCK_LEVELS[l]}</span></td>
+      ${adm?`<td class="sec nw">${money(p.cost)}</td>`:''}<td class="b">${money(p.price)}</td>
+      ${adm?`<td class="${m<0?'neg':'pos'}">${m===null?'—':m+'%'}</td><td><div class="st-act">${l==='ok'?'':`<button class="ord" onclick="openQuickOrder('${p.id}')">Заказать</button>`}<button onclick="openProductModal('${p.id}')">Изменить</button><button class="del" onclick="deleteProduct('${p.id}')">Удалить</button></div></td>`:''}</tr>`;
+  }).join('') : `<tr><td colspan="10" class="empty-row">${all.length?'Ничего не найдено':'Товаров пока нет'}</td></tr>`;
+  document.getElementById('goodsFoot').textContent = all.length ? `Показано ${list.length} из ${all.length}` : '';
+}
+function openQuickOrder(id){
+  const p=db.products.find(x=>x.id===id); if(!p) return;
+  const tr=aoInTransit()[id]||0, perDay=Math.max(0,aoSalesMap(30)[id]||0)/30;
+  const need=Math.max(Math.ceil(perDay*aoCfg().days), (p.minQty||0)+1)-Math.max(0,p.qty)-tr;
+  document.getElementById('qoId').value=id;
+  document.getElementById('qoInfo').innerHTML=`<b>${escapeHtml(p.name)}</b><br>На складе ${fmt(p.qty)} шт., минимум ${fmt(p.minQty)} шт.${tr?` Уже едет по заказу: ${tr} шт.`:''}`;
+  document.getElementById('qoQty').value=Math.max(1,need);
+  supplierOptions(document.getElementById('qoSup'), lastSupplierOf(id)||aoCfg().supplierId);
+  qoSum(); openModal('quickOrderModalBg');
+}
+function qoSum(){ const p=db.products.find(x=>x.id===document.getElementById('qoId').value); if(p) document.getElementById('qoTotal').textContent=money((parseFloat(document.getElementById('qoQty').value)||0)*(p.cost||0)); }
+function qoSave(){
+  const p=db.products.find(x=>x.id===document.getElementById('qoId').value), q=Math.round(parseFloat(document.getElementById('qoQty').value)||0);
+  if(!p) return;
+  if(!(q>0)){ toast('Укажите количество'); return; }
+  const sup=db.suppliers.find(x=>x.id===document.getElementById('qoSup').value)||null;
+  const o=createOrder(sup, [{productId:p.id, name:p.name, qty:q, cost:Number(p.cost||0), price:Number(p.price||0)}], false);
+  saveDB(); closeModal('quickOrderModalBg'); renderAll(); showOrderDone([o]);
 }
 
-/* ===================== STOCK PAGE ===================== */
-function renderStock(){
-  const body = document.getElementById('stockBody');
-  if(db.products.length===0){ body.innerHTML='<tr><td colspan="5" class="empty-row">Нет товаров</td></tr>'; return; }
-  body.innerHTML = db.products.map(p=>{
-    const low = p.qty <= p.minQty;
-    return `<tr><td>${p.name}</td><td>${catName(p.category)}</td><td>${p.qty}</td><td>${p.minQty}</td>
-      <td>${low?'<span class="badge bad">Низкий остаток</span>':'<span class="badge ok">В норме</span>'}</td></tr>`;
-  }).join('');
+/* ----- Залежавшиеся ----- */
+function staleRows(days){
+  const sale={}, first={}, last={};
+  db.transactions.forEach(t=>{
+    const d=abcTxDate(t); if(!d) return;
+    if(t.type==='sale'){ if(!t.ret && (!sale[t.productId] || d>sale[t.productId])) sale[t.productId]=d; }
+    else { if(!first[t.productId] || d<first[t.productId]) first[t.productId]=d; if(!last[t.productId] || d>last[t.productId]) last[t.productId]=d; }
+  });
+  const today=new Date(); today.setHours(0,0,0,0);
+  return db.products.filter(p=>p.qty>0).map(p=>{
+    const from=sale[p.id]||first[p.id]||null;   /* ещё не продавался — считаем с первого прихода */
+    return {p, sale:sale[p.id]||null, arrived:last[p.id]||null, days: from ? Math.round((today-from)/86400000) : null, sum:r2(p.qty*(p.cost||0))};
+  }).filter(r=>r.days===null || r.days>=days).sort((a,b)=>(b.days===null?1e9:b.days)-(a.days===null?1e9:a.days) || b.sum-a.sum);
+}
+function staleAdvice(r){
+  if(r.days===null || r.days>=90) return ['Вернуть поставщику или продать со скидкой','out'];
+  if(r.days>=60) return ['Сделать скидку','low'];
+  return ['Предложить мастерам, не докупать','low'];
+}
+function renderStale(){
+  const n=stState().days, has=db.transactions.some(t=>t.type==='sale'), rows=has?staleRows(n):[];
+  const v=x=>has?x:'—';
+  document.getElementById('staleKpis').innerHTML=`<div class="st-kpi"><span>Залежавшихся позиций</span><b>${v(rows.length)}</b></div><div class="st-kpi"><span>Штук на складе</span><b>${v(fmt(rows.reduce((a,r)=>a+r.p.qty,0)))}</b></div><div class="st-kpi"><span>Денег в этом товаре (по закупке)</span><b>${v(money(rows.reduce((a,r)=>a+r.sum,0)))}</b></div>`;
+  document.getElementById('staleDays').innerHTML=[30,60,90].map(d=>`<button class="st-chip ${n===d?'active':''}" onclick="stSet('days',${d})">${d} дней</button>`).join('');
+  document.getElementById('staleSave').disabled=!rows.length;
+  document.getElementById('staleBody').innerHTML = rows.length ? rows.map(r=>{ const a=staleAdvice(r);
+    return `<tr><td class="nm">${escapeHtml(r.p.name)}${r.arrived?`<small>последний приход ${r.arrived.toLocaleDateString('ru-RU')}</small>`:''}</td><td class="b">${fmt(r.p.qty)} шт.</td><td class="sec">${r.sale?r.sale.toLocaleDateString('ru-RU'):'ещё не продавался'}</td><td class="b">${r.days===null?'—':r.days}</td><td class="b">${money(r.sum)}</td><td><span class="st-st ${a[1]}">${a[0]}</span></td></tr>`; }).join('')
+    : has ? `<tr><td colspan="6" class="st-empty"><b>Залежавшихся товаров нет</b>Всё, что есть на складе, продавалось или пришло за последние ${n} дней</td></tr>`
+    : '<tr><td colspan="6" class="st-empty"><b>Список появится по данным о продажах</b>Здесь будут товары с остатком, которые не продавались выбранное число дней</td></tr>';
+}
+function staleExport(){
+  const n=stState().days, rows=staleRows(n); if(!rows.length) return;
+  saveXlsx(`Залежавшиеся_${n}_дней_${plDateStr().replace(/\./g,'-')}.xlsx`, 'Залежавшиеся', [['Товар','Остаток, шт','Последняя продажа','Дней без продаж',`Сумма по закупке, ${cur()}`,'Что сделать']]
+    .concat(rows.map(r=>[r.p.name, r.p.qty, r.sale?r.sale.toLocaleDateString('ru-RU'):'не продавался', r.days===null?'':r.days, r.sum, staleAdvice(r)[0]])));
+  toast('Список сохранён');
+}
+
+/* ----- Инвентаризация -----
+   Черновик хранит факт и остаток на момент подсчёта: если во время подсчёта прошла продажа, разница не исказится */
+function invDraft(){
+  const d=db.settings.invDraft || (db.settings.invDraft={});
+  Object.keys(d).forEach(id=>{ if(!db.products.some(p=>p.id===id)) delete d[id]; });
+  return d;
+}
+function invDiffHtml(r){ if(!r) return '—'; const d=r2(r.fact-r.base); return d===0 ? '<span class="pos">0</span>' : d<0 ? `<span class="neg">−${fmt(-d)}</span>` : `<span class="pos">+${fmt(d)}</span>`; }
+function invStats(){
+  const d=Object.values(invDraft()); let minus=0, plus=0; d.forEach(r=>{ const x=r2(r.fact-r.base); if(x<0) minus-=x; else plus+=x; });
+  return {n:d.length, minus, plus};
+}
+function invTags(){
+  const t=invStats();
+  document.getElementById('invTags').innerHTML=`<span class="st-tag">Проверено: ${t.n} из ${db.products.length}</span><span class="st-tag r">Недостача: ${fmt(t.minus)} шт.</span><span class="st-tag g">Излишек: ${fmt(t.plus)} шт.</span>`;
+  document.getElementById('invGo').disabled=!t.n;
+}
+function renderInventory(){
+  stFixBrand('ibrand');
+  const s=stState(), d=invDraft();
+  document.getElementById('invBrands').innerHTML=stBrandChips(s.ibrand,'ibrand');
+  document.getElementById('invDate').textContent='Дата инвентаризации: '+plDateStr();
+  const list=stByBrand(s.ibrand).filter(p=>stHas(p,s.iq));
+  document.getElementById('invBody').innerHTML = list.length ? list.map(p=>{ const r=d[p.id];
+    return `<tr><td class="nm">${escapeHtml(p.name)}</td><td class="sec">${escapeHtml(brandName(p.brand))}</td><td id="invB-${p.id}">${fmt(r?r.base:p.qty)}</td><td><input class="inv-in" type="number" min="0" aria-label="Фактически: ${escapeHtml(p.name)}" value="${r?r.fact:''}" oninput="invInput('${p.id}',this)" onkeydown="invKey(event,this)"></td><td id="invD-${p.id}">${invDiffHtml(r)}</td></tr>`; }).join('')
+    : `<tr><td colspan="5" class="empty-row">${db.products.length?'Ничего не найдено':'Товаров пока нет'}</td></tr>`;
+  invTags();
+  const h=document.getElementById('invHist'), past=db.inventories.slice(-5).reverse();
+  h.style.display = past.length ? '' : 'none';
+  h.innerHTML = past.length ? `<h3 style="margin:12px 0 0">Прошлые инвентаризации</h3><table><thead><tr><th>Дата</th><th>Кто</th><th>Проверено</th><th>Что изменилось</th></tr></thead><tbody>${past.map(x=>{ const ch=x.items.filter(i=>i.diff);
+    return `<tr><td class="nw">${new Date(x.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td class="sec">${escapeHtml(x.by)}</td><td>${x.items.length}</td><td class="sec">${ch.length?ch.map(i=>`${escapeHtml(i.name)}: ${fmt(i.before)} → ${fmt(i.after)}`).join('<br>'):'Всё совпало'}</td></tr>`; }).join('')}</tbody></table>` : '';
+}
+function invInput(id, el){
+  const d=invDraft(), p=db.products.find(x=>x.id===id); if(!p) return;
+  const v=parseFloat(el.value);
+  if(el.value==='' || !(v>=0)) delete d[id]; else d[id]={fact:v, base:d[id]?d[id].base:p.qty};
+  document.getElementById('invB-'+id).textContent=fmt(d[id]?d[id].base:p.qty);
+  document.getElementById('invD-'+id).innerHTML=invDiffHtml(d[id]);
+  saveDB(); invTags();
+}
+function invKey(e, el){ if(e.key!=='Enter') return; e.preventDefault(); const a=[...document.querySelectorAll('.inv-in')], n=a[a.indexOf(el)+1]; if(n){ n.focus(); n.select(); } }
+function invCancel(){
+  if(invStats().n && !confirm('Очистить введённые количества? Остатки в программе не изменятся.')) return;
+  delete db.settings.invDraft; saveDB(); renderInventory();
+}
+function invApply(){
+  const d=invDraft(), t=invStats(); if(!t.n) return;
+  const rest=db.products.length-t.n;
+  if(!confirm(`Применить фактические остатки?\n\nПроверено: ${t.n}\nНедостача: ${fmt(t.minus)} шт.\nИзлишек: ${fmt(t.plus)} шт.${rest?`\n\nНе проверено: ${rest}. Их остатки не изменятся.`:''}`)) return;
+  const items=Object.entries(d).map(([id,r])=>{ const p=db.products.find(x=>x.id===id), diff=r2(r.fact-r.base), before=p.qty; p.qty=Math.max(0,r2(before+diff)); return {productId:id, name:p.name, before, after:p.qty, diff, cost:p.cost||0}; });
+  db.inventories.push({id:uid(), ts:Date.now(), by:curUser(), items});
+  delete db.settings.invDraft;
+  saveDB(); renderAll(); toast('Остатки обновлены');
+}
+
+/* ----- Файл Excel (.xlsx) без интернета ----- */
+function saveXlsx(name, sheet, rows){
+  const x=v=>String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col=i=>String.fromCharCode(65+i);
+  const w=rows[0].map((_,c)=>Math.min(60, Math.max(...rows.map(r=>String(r[c]??'').length))+3));
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M='http://schemas.openxmlformats.org/', R=M+'officeDocument/2006/relationships';
+  const files={
+    '[Content_Types].xml':`${H}<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels':`${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml':`${H}<workbook xmlns="${M}spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="${x(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels':`${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml':`${H}<styleSheet xmlns="${M}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf xfId="0" fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    'xl/worksheets/sheet1.xml':`${H}<worksheet xmlns="${M}spreadsheetml/2006/main"><cols>${w.map((v,i)=>`<col min="${i+1}" max="${i+1}" width="${v}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,c)=>typeof v==='number' ? `<c r="${col(c)}${i+1}"><v>${v}</v></c>` : `<c r="${col(c)}${i+1}" t="inlineStr"${i?'':' s="1"'}><is><t xml:space="preserve">${x(v??'')}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`
+  };
+  const T=Array.from({length:256},(_,n)=>{ for(let k=0;k<8;k++) n = n&1 ? 0xEDB88320^(n>>>1) : n>>>1; return n>>>0; });
+  const crc=b=>{ let c=~0; for(const v of b) c=T[(c^v)&255]^(c>>>8); return ~c>>>0; };
+  const enc=new TextEncoder(), parts=[], dir=[]; let off=0, dl=0, cnt=0;
+  const head=(fmtStr,vals)=>{ const a=new DataView(new ArrayBuffer([...fmtStr].reduce((s,c)=>s+ +c,0))); let o=0; [...fmtStr].forEach((c,i)=>{ c==='2' ? a.setUint16(o,vals[i],true) : a.setUint32(o,vals[i],true); o+= +c; }); return new Uint8Array(a.buffer); };
+  Object.entries(files).forEach(([n,t])=>{
+    const nb=enc.encode(n), b=enc.encode(t), c=crc(b), common=[20,0x800,0,0,0x5A21,c,b.length,b.length,nb.length,0];
+    const h=head('42222244422',[0x04034b50,...common]), d=head('422222244422222'+'44',[0x02014b50,20,...common,0,0,0,0,off]);
+    parts.push(h,nb,b); dir.push(d,nb); off+=h.length+nb.length+b.length; dl+=d.length+nb.length; cnt++;
+  });
+  const blob=new Blob([...parts,...dir,head('42222442',[0x06054b50,0,0,cnt,cnt,dl,off,0])], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
 
 /* ===================== PURCHASE / SALE ===================== */
 function refreshProductSelects(){
   const ss = document.getElementById('saleProduct'), cs = document.getElementById('saleClient');
-  const sv = ss.value, cv = cs.value;
-  fillSelect(ss, db.products, null);
-  fillSelect(cs, db.clients, '—');
-  if(sv && db.products.some(p=>p.id===sv)) ss.value = sv;
-  if(cv) cs.value = cv;
-  if(ss.value !== sv) onSaleProductChange(); else updateSalePreview();
+  const cv = cs.value;
+  fillSelect(cs, db.clients, '— Без клиента —');
+  cs.value = db.clients.some(c=>c.id===cv) ? cv : '';
+  if(ss.value && !db.products.some(p=>p.id===ss.value)) saleClearPick();
+  onSaleProductChange();
 }
 /* Прибыль с продажи = (цена продажи − цена закупки) × количество */
 function txCost(t){
@@ -3849,7 +4186,7 @@ function doResetSums(){
   if(!confirm('Обнулить: '+what+'?\nЭто действие нельзя отменить без резервной копии.')) return;
   if(document.getElementById('rsBackup').checked) exportBackup();
   db.transactions = db.transactions.filter(t=>!((sales && t.type==='sale') || (purch && t.type==='purchase')));
-  if(stock) db.products.forEach(p=>{ p.qty=0; });
+  if(stock){ db.products.forEach(p=>{ p.qty=0; }); delete db.settings.invDraft; }
   if(exps) db.expenses=[];
   if(debts){ db.debts=[]; debtState().sel=null; }
   saveDB(); closeModal('resetSumsModalBg'); renderAll();
@@ -3949,8 +4286,6 @@ function updateBackupInfo(){
 }
 
 /* ===================== ПРАЙС-ЛИСТ ===================== */
-function prodState(){ return window.__prodTab || (window.__prodTab={tab:'all'}); }
-function prodSetTab(t){ prodState().tab=t; renderPriceList(); }
 function plState(){ return window.__pl || (window.__pl={brand:'all', hideZero:true, showQty:true, format:'pdf'}); }
 function plSet(k,v){ plState()[k]=v; renderPriceList(); }
 function plRows(){
@@ -3959,38 +4294,30 @@ function plRows(){
   const rows=byBrand.filter(p=>!st.hideZero || (p.qty||0)>0);
   return {rows, hidden: byBrand.length-rows.length};
 }
+function plBrand(p){ return p.brand ? brandName(p.brand) : '—'; }
 function plDateStr(){ return new Date().toLocaleDateString('ru-RU'); }
 function plPosWord(n){ const a=n%10, b=n%100; return (a===1&&b!==11)?'позиция':(a>=2&&a<=4&&(b<10||b>=20))?'позиции':'позиций'; }
 function renderPriceList(){
-  const box=document.getElementById('prodTabPrice'); if(!box) return;
-  const st=plState(), isPrice=prodState().tab==='price';
-  document.getElementById('prodTabAll').style.display = isPrice ? 'none' : '';
-  box.style.display = isPrice ? '' : 'none';
-  document.getElementById('prodTabBtnAll').classList.toggle('active', !isPrice);
-  document.getElementById('prodTabBtnPrice').classList.toggle('active', isPrice);
-  const pill=document.getElementById('plDatePill');
-  pill.style.display = isPrice ? '' : 'none';
-  pill.textContent = 'Прайс-лист на '+plDateStr();
-  if(!isPrice) return;
+  if(!document.getElementById('plBody')) return;
+  const st=plState();
   if(st.brand!=='all' && !db.brands.some(b=>b.id===st.brand)) st.brand='all';
-  const used=db.brands.filter(b=>db.products.some(p=>p.brand===b.id));
-  document.getElementById('plBrands').innerHTML=[`<button class="ao-chip ${st.brand==='all'?'active':''}" onclick="plSet('brand','all')">Все</button>`]
-    .concat(used.map(b=>`<button class="ao-chip ${st.brand===b.id?'active':''}" onclick="plSet('brand','${b.id}')">${escapeHtml(b.name)}</button>`)).join('');
+  document.getElementById('plBrands').innerHTML=[`<button class="st-chip ${st.brand==='all'?'active':''}" onclick="plSet('brand','all')">Все</button>`]
+    .concat(db.brands.map(b=>`<button class="st-chip ${st.brand===b.id?'active':''}" onclick="plSet('brand','${b.id}')">${escapeHtml(b.name)}</button>`)).join('');
   document.getElementById('plFormats').innerHTML=[['pdf','PDF'],['excel','Excel'],['print','Печать']]
-    .map(([v,t])=>`<button class="ao-chip ${st.format===v?'active':''}" onclick="plSet('format','${v}')">${t}</button>`).join('');
+    .map(([v,t])=>`<button class="st-chip ${st.format===v?'active':''}" onclick="plSet('format','${v}')">${t}</button>`).join('');
   document.getElementById('plDownloadTxt').textContent = st.format==='print' ? 'Печать прайса' : 'Скачать прайс';
   document.getElementById('plHideZero').checked=st.hideZero;
   document.getElementById('plShowQty').checked=st.showQty;
   const {rows, hidden}=plRows();
   document.getElementById('plNote').textContent=`${rows.length} ${plPosWord(rows.length)} · цены в ${cur()}`;
   document.getElementById('plQtyHead').style.display = st.showQty ? '' : 'none';
-  document.getElementById('plBody').innerHTML = rows.length ? rows.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(brandName(p.brand))}</td>${st.showQty?`<td class="b">${p.qty} шт.</td>`:''}<td class="b">${fmt(p.price)} ${cur()}</td></tr>`).join('')
+  document.getElementById('plBody').innerHTML = rows.length ? rows.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(plBrand(p))}</td>${st.showQty?`<td class="b">${p.qty} шт.</td>`:''}<td class="b">${fmt(p.price)} ${cur()}</td></tr>`).join('')
     : `<tr><td colspan="${st.showQty?4:3}" class="empty-row">Нет товаров для прайса</td></tr>`;
   document.getElementById('plFoot').textContent = st.hideZero && hidden ? `Скрыто товаров с нулевым остатком: ${hidden}` : '';
 }
 function plHtml(){
   const s=db.settings, st=plState(), {rows}=plRows();
-  const body=rows.map((p,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(brandName(p.brand))}</td>${st.showQty?`<td class="n">${p.qty} шт.</td>`:''}<td class="n"><b>${fmt(p.price)} ${cur()}</b></td></tr>`).join('');
+  const body=rows.map((p,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(plBrand(p))}</td>${st.showQty?`<td class="n">${p.qty} шт.</td>`:''}<td class="n"><b>${fmt(p.price)} ${cur()}</b></td></tr>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>Прайс-лист ${plDateStr()}</title><style>
     body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:36px;font-size:13px}
     h1{font-size:22px;margin:0 0 4px} .muted{color:#6b7280} .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #4f46e5;padding-bottom:14px;margin-bottom:18px}
@@ -4009,19 +4336,13 @@ function plDownload(){
   if(!rows.length){ toast('Нет товаров для прайса'); return; }
   const dateFile=plDateStr().replace(/\./g,'-');
   if(st.format==='excel'){
-    const cell=v=>`"${String(v ?? '').replace(/"/g,'""')}"`;
     const head=['Название','Бренд'].concat(st.showQty?['Кол-во, шт']:[]).concat([`Цена, ${cur()}`]);
-    const lines=[head.map(cell).join(';')].concat(rows.map(p=>[p.name, brandName(p.brand)].concat(st.showQty?[p.qty]:[]).concat([String(Math.round((p.price||0)*100)/100).replace('.',',')]).map(cell).join(';')));
-    const blob=new Blob(['﻿'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=`Прайс-лист_${dateFile}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    saveXlsx(`Прайс-лист_${dateFile}.xlsx`, 'Прайс-лист', [head].concat(rows.map(p=>[p.name, plBrand(p)].concat(st.showQty?[Number(p.qty||0)]:[]).concat([r2(p.price)]))));
     toast('Прайс-лист сохранён');
     return;
   }
   const html=plHtml();
-  if(st.format==='print'){ printHtml(html); toast('Прайс-лист отправлен на печать'); return; }
+  if(st.format==='print'){ printHtml(html, 'Открываю окно печати…'); return; }
   const name=`Прайс-лист_${dateFile}.pdf`;
   if(window.oledNative && window.oledNative.savePdf){
     window.oledNative.savePdf(html, name).then(r=>{ if(r && r.ok) toast('PDF сохранён'); else if(r && r.error) toast('Ошибка PDF: '+r.error); }).catch(()=>printHtml(html));
@@ -4033,14 +4354,16 @@ function plWhatsApp(){
   const text=`*${db.settings.shopName||'OLED SERVICE'}*\nПрайс-лист на ${plDateStr()}\n\n`
     + rows.map(p=>`• ${p.name} — ${fmt(p.price)} ${cur()}${st.showQty?` (${p.qty} шт.)`:''}`).join('\n')
     + (db.settings.phone?`\n\nТел.: ${db.settings.phone}`:'');
-  openWhatsApp('', text);
+  /* Windows не открывает слишком длинные ссылки: большой прайс копируем, его остаётся вставить в чат */
+  if(encodeURIComponent(text).length>1900){
+    copyText(text, 'Прайс скопирован — выберите чат и нажмите Ctrl+V', 7000);
+    setTimeout(()=>openWhatsApp('', 'Прайс-лист на '+plDateStr()+':\n'), 900);
+  } else openWhatsApp('', text);
 }
 
 /* ===================== RENDER ALL ===================== */
 function renderAll(){
   renderDashboard();
-  renderProducts();
-  renderPriceList();
   renderCategories();
   renderModels();
   renderBrands();
@@ -4156,11 +4479,13 @@ window.addEventListener('wheel', e=>{ if(e.ctrlKey){ e.preventDefault(); zoomSte
 applyZoom(zoomCurrent());
 /* Ctrl+K focuses search */
 document.addEventListener('keydown', e=>{
-  if(e.ctrlKey && e.key.toLowerCase()==='k'){ e.preventDefault(); document.getElementById('globalSearch').focus(); }
+  if(e.ctrlKey && e.key.toLowerCase()==='k'){ e.preventDefault(); if(document.body.dataset.page==='sale') focusSaleSearch(); else document.getElementById('globalSearch').focus(); }
 });
 document.getElementById('globalSearch').addEventListener('input', function(){
   const q = this.value.trim();
-  if(q && !isSeller()){ goPage('products'); document.getElementById('prodSearch').value=q; renderProducts(); }
+  if(isSeller()) return;
+  if(q){ const g=stState(); g.tab='goods'; g.q=this.value; g.brand='all'; g.status='all'; document.getElementById('prodSearch').value=this.value; goPage('stock'); }
+  else if(document.body.dataset.page==='stock'){ stState().q=''; document.getElementById('prodSearch').value=''; renderStock(); }
 });
 </script>
 </body>
